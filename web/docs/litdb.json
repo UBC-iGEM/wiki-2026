@@ -1,4 +1,104 @@
 {
+    "AMRHumanSide": {
+        "citation_key": "AMRHumanSide",
+        "bib": "AMR &#x2014; the human side [Internet]. [cited 2026 Oct 28]. Available from: <a href=\"https://beyondthediagnosis.netlify.app/\">https://beyondthediagnosis.netlify.app/</a>"
+    },
+    "shapiroAntimicrobialInducedDNADamage2015a": {
+        "citation_key": "shapiroAntimicrobialInducedDNADamage2015a",
+        "bib": "Shapiro RS. Antimicrobial-Induced DNA Damage and Genomic Instability in Microbial Pathogens. PLoS Pathog [Internet]. 2015 Mar 26 [cited 2026 Oct 21];11(3):e1004678. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4374783/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC4374783/</a>"
+    },
+    "zgur-bertokDNADamageRepair2013a": {
+        "citation_key": "zgur-bertokDNADamageRepair2013a",
+        "bib": "&#x17D;gur-Bertok D. DNA Damage Repair and Bacterial Pathogens. PLoS Pathog [Internet]. 2013 Nov 7 [cited 2026 Oct 21];9(11):e1003711. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3820712/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC3820712/</a>"
+    },
+    "SuperfolderGFPFluorescent": {
+        "citation_key": "SuperfolderGFPFluorescent",
+        "bib": "Superfolder GFP&#x202F;:: Fluorescent Protein Database [Internet]. [cited 2026 Oct 21]. Available from: <a href=\"https://www.fpbase.org/protein/superfolder-gfp/\">https://www.fpbase.org/protein/superfolder-gfp/</a>"
+    },
+    "surmannMolecularProteomeAnalyses2016a": {
+        "citation_key": "surmannMolecularProteomeAnalyses2016a",
+        "bib": "Surmann K, &#x106;udi&#x107; E, Hammer E, Hunke S. Molecular and proteome analyses highlight the importance of the Cpx envelope stress system for acid stress and cell wall stability in Escherichia coli. MicrobiologyOpen [Internet]. 2016 Aug 1 [cited 2026 Oct 21];5(4):582&#x2013;96. Available from: <a href=\"https://onlinelibrary.wiley.com/doi/10.1002/mbo3.353\">https://onlinelibrary.wiley.com/doi/10.1002/mbo3.353</a>"
+    },
+    "raivioCpxEnvelopeStress1999a": {
+        "citation_key": "raivioCpxEnvelopeStress1999a",
+        "bib": "Raivio TL, Popkin DL, Silhavy TJ. The Cpx Envelope Stress Response Is Controlled by Amplification and Feedback Inhibition. Journal of Bacteriology [Internet]. 1999 Sept [cited 2026 Oct 21];181(17):5263&#x2013;72. Available from: <a href=\"https://journals.asm.org/doi/10.1128/jb.181.17.5263-5272.1999\">https://journals.asm.org/doi/10.1128/jb.181.17.5263-5272.1999</a>"
+    },
+    "jalaliUltrarapidNanoplasmonicColorimetry2026": {
+        "citation_key": "jalaliUltrarapidNanoplasmonicColorimetry2026",
+        "bib": "Jalali M, AbdElFatah T, del Real Mata C, I. Hosseini I, Yedire SG, McKay GA, et al. Ultra-rapid nanoplasmonic colorimetry in microfluidics for antimicrobial susceptibility testing directly from specimens. Nat Nanotechnol [Internet]. 2026 Feb [cited 2026 Oct 21];21(2):288&#x2013;99. Available from: <a href=\"https://www.nature.com/articles/s41565-025-02075-z\">https://www.nature.com/articles/s41565-025-02075-z</a>"
+    },
+    "PA100ASTSystemb": {
+        "citation_key": "PA100ASTSystemb",
+        "bib": "PA-100 AST System [Internet]. [cited 2026 Oct 21]. Available from: <a href=\"https://www.sysmex-europe.com/products/diagnostics/point-of-care/pa-100-ast-system/\">https://www.sysmex-europe.com/products/diagnostics/point-of-care/pa-100-ast-system/</a>"
+    },
+    "PA100ASTSystema": {
+        "citation_key": "PA100ASTSystema",
+        "bib": "PA-100 AST System [Internet]. [cited 2026 Oct 21]. Available from: <a href=\"https://www.sysmex-europe.com/products/diagnostics/point-of-care/pa-100-ast-system/\">https://www.sysmex-europe.com/products/diagnostics/point-of-care/pa-100-ast-system/</a>"
+    },
+    "LaboratoryServicesOutpatient": {
+        "citation_key": "LaboratoryServicesOutpatient",
+        "bib": "Laboratory Services Outpatient Payment Schedule.pdf [Internet]. [cited 2026 Oct 21]. Available from: <a href=\"https://www.phsa.ca/plms/Documents/Laboratory%20Services%20Outpatient%20Payment%20Schedule.pdf\">https://www.phsa.ca/plms/Documents/Laboratory%20Services%20Outpatient%20Payment%20Schedule.pdf</a>"
+    },
+    "hattabRapidPhenotypicGenotypic2024a": {
+        "citation_key": "hattabRapidPhenotypicGenotypic2024a",
+        "bib": "Hattab S, Ma AH, Tariq Z, Vega Prado I, Drobish I, Lee R, et al. Rapid Phenotypic and Genotypic Antimicrobial Susceptibility Testing Approaches for Use in the Clinical Laboratory. Antibiotics [Internet]. 2024 Aug [cited 2026 Oct 21];13(8):786. Available from: <a href=\"https://www.mdpi.com/2079-6382/13/8/786\">https://www.mdpi.com/2079-6382/13/8/786</a>"
+    },
+    "wiegandAgarBrothDilution2008a": {
+        "citation_key": "wiegandAgarBrothDilution2008a",
+        "bib": "Wiegand I, Hilpert K, Hancock REW. Agar and broth dilution methods to determine the minimal inhibitory concentration (MIC) of antimicrobial substances. Nat Protoc [Internet]. 2008 Feb [cited 2026 Oct 21];3(2):163&#x2013;75. Available from: <a href=\"https://www.nature.com/articles/nprot.2007.521\">https://www.nature.com/articles/nprot.2007.521</a>"
+    },
+    "tsaiImpactAminoglycosidesDynamics2013a": {
+        "citation_key": "tsaiImpactAminoglycosidesDynamics2013a",
+        "bib": "Tsai A, Uemura S, Johansson M, Puglisi EV, Marshall RA, Aitken CE, et al. The Impact of Aminoglycosides on the Dynamics of Translation Elongation. Cell Reports [Internet]. 2013 Feb 21 [cited 2026 Oct 21];3(2):497&#x2013;508. Available from: <a href=\"https://www.sciencedirect.com/science/article/pii/S221112471300051X\">https://www.sciencedirect.com/science/article/pii/S221112471300051X</a>"
+    },
+    "pandeyBetaLactamAntibiotics2023a": {
+        "citation_key": "pandeyBetaLactamAntibiotics2023a",
+        "bib": "Pandey N, Cascella M. Beta-Lactam Antibiotics. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023 [cited 2026 Oct 21]. Available from: <a href=\"http://www.ncbi.nlm.nih.gov/books/NBK545311/\">http://www.ncbi.nlm.nih.gov/books/NBK545311/</a>"
+    },
+    "wrightBacterialResistanceAntibiotics2005a": {
+        "citation_key": "wrightBacterialResistanceAntibiotics2005a",
+        "bib": "Wright GD. Bacterial resistance to antibiotics: Enzymatic degradation and modification. Advanced Drug Delivery Reviews [Internet]. 2005 July 29 [cited 2026 Oct 21];57(10):1451&#x2013;70. Available from: <a href=\"https://www.sciencedirect.com/science/article/pii/S0169409X05000980\">https://www.sciencedirect.com/science/article/pii/S0169409X05000980</a>"
+    },
+    "healthPharmacistsCanPrescribe2023a": {
+        "citation_key": "healthPharmacistsCanPrescribe2023a",
+        "bib": "Health. BC Gov News. 2023 [cited 2026 Oct 21]. Pharmacists can prescribe contraceptives, treatments for minor ailments. Available from: <a href=\"https://news.gov.bc.ca/releases/2023HLTH0074-000859\">https://news.gov.bc.ca/releases/2023HLTH0074-000859</a>"
+    },
+    "foxmanEpidemiologyUrinaryTract2010a": {
+        "citation_key": "foxmanEpidemiologyUrinaryTract2010a",
+        "bib": "Foxman B. The epidemiology of urinary tract infection. Nat Rev Urol. 2010 Dec;7(12):653&#x2013;60."
+    },
+    "narayanRapidIdentificationSusceptibilitya": {
+        "citation_key": "narayanRapidIdentificationSusceptibilitya",
+        "bib": "Narayan M, Mohapatra S, Das B, Mani K, Gautam H, Sood S, et al. Rapid Identification and Susceptibility Testing Directly From Urine Specimens, Reducing Turnaround Time, a Step Towards Advancing Diagnostic Stewardship. Cureus [Internet]. [cited 2026 Oct 21];17(9):e93441. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12571694/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC12571694/</a>"
+    },
+    "smithRapidSusceptibilityTesting2019a": {
+        "citation_key": "smithRapidSusceptibilityTesting2019a",
+        "bib": "Smith KP, Kirby JE. Rapid Susceptibility Testing Methods. Clin Lab Med [Internet]. 2019 Sept [cited 2026 Oct 21];39(3):333&#x2013;44. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6686868/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC6686868/</a>"
+    },
+    "kowalska-krochmalMinimumInhibitoryConcentration2021a": {
+        "citation_key": "kowalska-krochmalMinimumInhibitoryConcentration2021a",
+        "bib": "Kowalska-Krochmal B, Dudek-Wicher R. The Minimum Inhibitory Concentration of Antibiotics: Methods, Interpretation, Clinical Relevance. Pathogens [Internet]. 2021 Feb 4 [cited 2026 Oct 21];10(2):165. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7913839/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC7913839/</a>"
+    },
+    "harchHighBurdenComplicated2017a": {
+        "citation_key": "harchHighBurdenComplicated2017a",
+        "bib": "Harch SAJ, MacMorran E, Tong SYC, Holt DC, Wilson J, Athan E, et al. High burden of complicated skin and soft tissue infections in the Indigenous population of Central Australia due to dominant Panton Valentine leucocidin clones ST93-MRSA and CC121-MSSA. BMC Infectious Diseases [Internet]. 2017 June 7 [cited 2026 Oct 21];17(1):405. Available from: <a href=\"https://link.springer.com/article/10.1186/s12879-017-2460-3\">https://link.springer.com/article/10.1186/s12879-017-2460-3</a>"
+    },
+    "salgadoRegulonDBV120Comprehensive2023a": {
+        "citation_key": "salgadoRegulonDBV120Comprehensive2023a",
+        "bib": "Salgado H, Gama-Castro S, Lara P, Mejia-Almonte C, Alarc&#xF3;n-Carranza G, L&#xF3;pez-Almazo AG, et al. RegulonDB v12.0: a comprehensive resource of transcriptional regulation in E. coli K-12. Nucleic Acids Res [Internet]. 2023 Nov 16 [cited 2026 Oct 21];52(D1):D255&#x2013;64. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10767902/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC10767902/</a>"
+    },
+    "johnsonCenturyEnzymeKinetic2013a": {
+        "citation_key": "johnsonCenturyEnzymeKinetic2013a",
+        "bib": "Johnson KA. A century of enzyme kinetic analysis, 1913 to 2013. FEBS Letters [Internet]. 2013 Sept 2 [cited 2026 Oct 21];587(17):2753&#x2013;66. Available from: <a href=\"https://febs.onlinelibrary.wiley.com/doi/10.1016/j.febslet.2013.07.012\">https://febs.onlinelibrary.wiley.com/doi/10.1016/j.febslet.2013.07.012</a>"
+    },
+    "regoesPharmacodynamicFunctionsMultiparameter2004a": {
+        "citation_key": "regoesPharmacodynamicFunctionsMultiparameter2004a",
+        "bib": "Regoes RR, Wiuff C, Zappala RM, Garner KN, Baquero F, Levin BR. Pharmacodynamic Functions: a Multiparameter Approach to the Design of Antibiotic Treatment Regimens. Antimicrobial Agents and Chemotherapy [Internet]. 2004 Oct [cited 2026 Oct 21];48(10):3670&#x2013;6. Available from: <a href=\"https://journals.asm.org/doi/10.1128/aac.48.10.3670-3676.2004\">https://journals.asm.org/doi/10.1128/aac.48.10.3670-3676.2004</a>"
+    },
+    "cragoUnderstandingCanadiansKnowledgea": {
+        "citation_key": "cragoUnderstandingCanadiansKnowledgea",
+        "bib": "Crago AL, Alexandre S, Abdesselam K, Tropper DG, Hartmann M, Smith G, et al. Understanding Canadians&#x2019; knowledge, attitudes and practices related to antimicrobial resistance and antibiotic use: Results from public opinion research. Can Commun Dis Rep [Internet]. [cited 2026 Oct 21];48(11&#x2013;12):550&#x2013;8. Available from: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10779429/\">https://pmc.ncbi.nlm.nih.gov/articles/PMC10779429/</a>"
+    },
     "ferraoQuantificationIonsHuman2024": {
         "citation_key": "ferraoQuantificationIonsHuman2024",
         "bib": "Ferr&#xE3;o AR, Pestana P, Borges L, Palmeira-de-Oliveira R, Palmeira-de-Oliveira A, Martinez-de-Oliveira J. Quantification of Ions in Human Urine&#x2014;A Review for Clinical Laboratories. Biomedicines [Internet]. 2024 Aug 14 [cited 2026 Oct 21];12(8):1848. Available from: <a href=\"https://www.mdpi.com/2227-9059/12/8/1848\">https://www.mdpi.com/2227-9059/12/8/1848</a>"
