@@ -1,44 +1,93 @@
 ---
 import { BASE_URL } from "../utils/base-url";
 
+interface Props {
+    // All the sponsors at once, in a still grid, in place of the scrolling track
+    grid?: boolean;
+}
+
+const { grid = false } = Astro.props;
+
 interface Sponsor {
     name: string;
     logo_url: string;
+    // Their own website, which the logo links to
+    url: string;
 }
 
-// Sponsors in display order.
+// Sponsors in display order: by amount given, most first, and alphabetically within an amount, then SnapGene
 const sponsors: Sponsor[] = [
-    { name: "Life Sciences Institute", logo_url: `${BASE_URL}assets/sponsors/lsi.png` },
-    { name: "Department of Zoology", logo_url: `${BASE_URL}assets/sponsors/ubc-zoology.png` },
-    { name: "Faculty of Science", logo_url: `${BASE_URL}assets/sponsors/ubc-science.png` },
-    {
-        name: "Department of Microbiology and Immunology",
-        logo_url: `${BASE_URL}assets/sponsors/ubc-mbim.png`,
-    },
     {
         name: "School of Biomedical Engineering",
         logo_url: `${BASE_URL}assets/sponsors/ubc-sbme.png`,
+        url: "https://bme.ubc.ca/",
     },
-    { name: "Michael Smith Laboratories", logo_url: `${BASE_URL}assets/sponsors/msl.png` },
-    { name: "SnapGene", logo_url: `${BASE_URL}assets/sponsors/snapgene.svg` },
+    {
+        name: "Faculty of Science",
+        logo_url: `${BASE_URL}assets/sponsors/ubc-science.png`,
+        url: "https://science.ubc.ca/",
+    },
+    {
+        name: "Department of Microbiology and Immunology",
+        logo_url: `${BASE_URL}assets/sponsors/ubc-mbim.png`,
+        url: "https://mbim.ubc.ca/",
+    },
+    {
+        name: "Life Sciences Institute",
+        logo_url: `${BASE_URL}assets/sponsors/lsi.png`,
+        url: "https://lsi.ubc.ca/",
+    },
+    {
+        name: "Michael Smith Laboratories",
+        logo_url: `${BASE_URL}assets/sponsors/msl.png`,
+        url: "https://www.msl.ubc.ca/",
+    },
+    {
+        name: "Department of Zoology",
+        logo_url: `${BASE_URL}assets/sponsors/ubc-zoology.png`,
+        url: "https://zoology.ubc.ca/",
+    },
+    { name: "SnapGene", logo_url: `${BASE_URL}assets/sponsors/snapgene.svg`, url: "https://www.snapgene.com/" },
 ];
 ---
 
-<footer class="sponsor-footer">
+<footer class:list={["sponsor-footer", { "sponsor-footer--grid": grid }]}>
     {
-        sponsors.length > 0 && (
+        sponsors.length > 0 && grid && (
+            <ul class="sponsor-grid" aria-label="Sponsors">
+                {sponsors.map((sponsor) => (
+                    <li class="sponsor-item">
+                        <a class="sponsor-link" href={sponsor.url} target="_blank" rel="noopener noreferrer">
+                            <img src={sponsor.logo_url} alt={sponsor.name} width="200" height="80" />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        )
+    }
+    {
+        sponsors.length > 0 && !grid && (
             <div class="sponsor-viewport" aria-label="Sponsors" role="region">
                 <div class="sponsor-track">
                     {[false, true].map((duplicate) => (
                         <ul class="sponsor-group" aria-hidden={duplicate ? "true" : undefined}>
                             {sponsors.map((sponsor) => (
                                 <li class="sponsor-item">
-                                    <img
-                                        src={sponsor.logo_url}
-                                        alt={duplicate ? "" : sponsor.name}
-                                        width="200"
-                                        height="80"
-                                    />
+                                    {/* The copy is hidden from screen readers, so kept out of tabbing too */}
+                                    <a
+                                        class="sponsor-link"
+                                        href={sponsor.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        tabindex={duplicate ? -1 : undefined}
+                                    >
+                                        <img
+                                            src={sponsor.logo_url}
+                                            alt={duplicate ? "" : sponsor.name}
+                                            width="200"
+                                            height="80"
+                                        />
+                                    </a>
                                 </li>
                             ))}
                         </ul>
@@ -125,6 +174,18 @@ const sponsors: Sponsor[] = [
         padding: 0 var(--sponsor-gap) 0 0;
     }
 
+    /* Every logo at once, wrapping onto as many centred rows as they need */
+    .sponsor-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sponsor-gap);
+        justify-content: center;
+        list-style: none;
+        margin: 0 auto;
+        max-width: 80rem;
+        padding: 1.5rem 1rem 3rem;
+    }
+
     .sponsor-item {
         align-items: center;
         background: #f7f7f2;
@@ -134,8 +195,24 @@ const sponsors: Sponsor[] = [
         flex: 0 0 224px;
         height: 104px;
         justify-content: center;
-        padding: 12px;
         width: 224px;
+    }
+
+    /* The whole card is the link */
+    .sponsor-link {
+        align-items: center;
+        border-radius: inherit;
+        box-sizing: border-box;
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        padding: 12px;
+        width: 100%;
+    }
+
+    .sponsor-link:focus-visible {
+        outline: 2px solid var(--color-cornflower);
+        outline-offset: 2px;
     }
 
     img {
@@ -150,8 +227,10 @@ const sponsors: Sponsor[] = [
         animation: sponsor-scroll 25s linear infinite;
     }
 
+    /* Held still under the pointer, or for keyboard focus - not any focus: a clicked link keeps it after opening
+       its tab, which mustn't leave the track stopped */
     .sponsor-viewport:hover .sponsor-track,
-    .sponsor-viewport:focus-within .sponsor-track {
+    .sponsor-viewport:has(:focus-visible) .sponsor-track {
         animation-play-state: paused;
     }
 

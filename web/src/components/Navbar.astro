@@ -6,6 +6,11 @@ import menuSvg from "../../public/assets/icons/menu.svg?raw";
 
 const content_map = ContentMap.fromJSON(config as JsonMap);
 
+// Pages built here rather than exported from Notion, listed at the bottom of a section's menu
+const STATIC_CHILDREN: Record<string, { label: string; href: string }[]> = {
+    Project: [{ label: "Awards", href: `${BASE_URL}project/awards` }],
+};
+
 const nav_items = content_map.aggregates.map((agg) => {
     const label = agg.name.toString();
     const children = Array.from(agg.topLevelPages()).map(([entry_path, dest_path]) => {
@@ -15,7 +20,7 @@ const nav_items = content_map.aggregates.map((agg) => {
             href: `${BASE_URL}${dest_path.toSlug()}`,
         };
     });
-    return { label, children };
+    return { label, children: [...children, ...(STATIC_CHILDREN[label] ?? [])] };
 });
 
 const static_links = content_map.static_links;

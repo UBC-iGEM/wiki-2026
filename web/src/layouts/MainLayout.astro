@@ -16,9 +16,11 @@ import Gemy from "../components/Gemy.astro";
 interface Props {
     title?: string;
     headings?: MarkdownHeading[];
+    // The footer's sponsors in a still grid, rather than scrolling past
+    sponsorGrid?: boolean;
 }
 
-const { title, headings = [] } = Astro.props;
+const { title, headings = [], sponsorGrid = false } = Astro.props;
 
 const SITE_NAME = "FAST - 2026 UBC iGEM Wiki";
 
@@ -72,7 +74,7 @@ const show_sidebar = show_toc || Astro.slots.has("sidebar");
                 )
             }
         </div>
-        <SponsorFooter />
+        <SponsorFooter grid={sponsorGrid} />
         <Lightbox />
 
         <!-- A special surprise 👀 -->
