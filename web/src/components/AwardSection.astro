@@ -15,7 +15,14 @@ const HARDWARE = `${BASE_URL}hardware/microfluidic-chip`;
 
 // In order across the shelf, left to right. Each links to the work it was given for.
 const awards = [
-    { name: "Gold Medal", detail: "Recipient", src: icon("goldMedal.png"), href: PROJECT, place: "left" },
+    {
+        name: "Gold Medal",
+        detail: "Recipient",
+        // Served from iGEM's static host
+        src: "https://static.igem.wiki/teams/6279/wiki/manual/goldmedal.avif",
+        href: PROJECT,
+        place: "left",
+    },
     { name: "Best Diagnostics Project", detail: "Winner", src: null, href: PROJECT, place: "centre" },
     { name: "Best Hardware", detail: "Nominee", src: icon("bestHardware.svg"), href: HARDWARE, place: "right" },
 ] as const;
@@ -171,9 +178,7 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         margin: 0 auto;
         position: relative;
         transform-style: preserve-3d;
-        transition:
-            scale 0.35s ease,
-            transform 0.35s ease;
+        transition: transform 0.35s ease;
         width: 80%;
     }
 
@@ -188,17 +193,17 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
 
     /* Turned to face the middle (rotateY tips the face towards +x for a positive angle) */
     .award--left .award-piece {
-        transform: rotateY(15deg);
+        transform: rotateY(15deg) scale(1);
     }
 
     .award--right .award-piece {
-        transform: rotateY(-15deg);
+        transform: rotateY(-15deg) scale(1);
     }
 
     /* Pointed at, a side piece comes forward: larger, and turned to face the reader */
     .award:is(.award--left, .award--right) .award-link:is(:hover, :focus-visible) .award-piece {
-        scale: 1.3;
-        transform: none;
+        /* All in transform: the build's CSS minifier drops a separate scale set beside it */
+        transform: rotateY(0deg) scale(1.3);
     }
 
     .award:is(.award--left, .award--right) .award-link:is(:hover, :focus-visible) {
@@ -228,6 +233,11 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         pointer-events: none;
         position: absolute;
         transition: background-position 1.2s ease;
+    }
+
+    /* The coin is on another host, which doesn't allow its use as a mask: an oval its shape stands in */
+    .award--left .award-sheen {
+        mask: radial-gradient(closest-side, #000 97%, transparent);
     }
 
     .award-link:is(:hover, :focus-visible) .award-sheen {
