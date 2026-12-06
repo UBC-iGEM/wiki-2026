@@ -5,14 +5,15 @@ import SoundToggle from "../components/SoundToggle.astro";
 ---
 
 <MainLayout>
-    <main class="home-hero">
+    <!-- Not a <main>: MainLayout already puts the page in one -->
+    <div class="home-hero">
         <div class="home-sound-toggle">
             <div class="home-sound-toggle-pin">
                 <SoundToggle />
             </div>
         </div>
         <HeroChipIntro />
-    </main>
+    </div>
 </MainLayout>
 
 <script>

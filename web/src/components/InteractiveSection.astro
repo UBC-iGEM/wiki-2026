@@ -23,7 +23,8 @@ const chip_light_up_framed = chip_light_up.replace(
                 <div class="chip-visual chip-visual--left" set:html={chip_interactive_left} />
                 <div class="chip-visual chip-visual--left-lit" aria-hidden="true" set:html={chip_light_up_framed} />
             </div>
-            <h3 class="case-caption case-caption--left">Fluorescence</h3>
+            <!-- Results, not headings; announced through the status below as they appear -->
+            <p class="case-caption case-caption--left" aria-hidden="true">Fluorescence</p>
         </div>
 
         <div class="overlay-stack">
@@ -37,7 +38,7 @@ const chip_light_up_framed = chip_light_up.replace(
         </div>
 
         <div class="prompt">
-            <h4 class="prompt-text">Click on patient sample tubes to conduct the test</h4>
+            <p class="prompt-text">Click on patient sample tubes to conduct the test</p>
             <button class="reset-button" type="button" aria-label="Reset the test" set:html={reset_icon} />
         </div>
 
@@ -54,9 +55,10 @@ const chip_light_up_framed = chip_light_up.replace(
         <div class="case">
             <h3 class="case-heading">Case 2<br />Resistant</h3>
             <div class="chip-visual chip-visual--right" set:html={chip_interactive_right} />
-            <h3 class="case-caption case-caption--right">No Fluorescence</h3>
+            <p class="case-caption case-caption--right" aria-hidden="true">No Fluorescence</p>
         </div>
     </div>
+    <p class="case-status visually-hidden" role="status"></p>
 </section>
 
 <script>
@@ -143,6 +145,7 @@ const chip_light_up_framed = chip_light_up.replace(
         litChipSelector,
         captionSelector,
         soundSrc,
+        result,
     }: {
         tubeSelector: string;
         chipSelector: string;
@@ -153,6 +156,8 @@ const chip_light_up_framed = chip_light_up.replace(
         litChipSelector?: string;
         captionSelector?: string;
         soundSrc: string;
+        // Read out by screen readers once the result shows
+        result: string;
     }) {
         const tube = document.querySelector<HTMLButtonElement>(tubeSelector);
         const emptyTube = document.querySelector<HTMLElement>(emptySelector);
@@ -215,6 +220,16 @@ const chip_light_up_framed = chip_light_up.replace(
             if (captionSelector) {
                 timeline.to(captionSelector, { duration: 1, ease: "power1.inOut", opacity: 1 }, "liquidEnd");
             }
+
+            // Added to what's already said, so a result shown while the other is still being read isn't lost
+            timeline.call(
+                () => {
+                    const status = document.querySelector(".case-status");
+                    if (status) status.textContent = `${status.textContent ?? ""} ${result}`.trim();
+                },
+                [],
+                "liquidEnd",
+            );
         }
 
         tube?.addEventListener("click", () => {
@@ -240,6 +255,7 @@ const chip_light_up_framed = chip_light_up.replace(
                 litChipSelector: ".chip-visual--left-lit",
                 captionSelector: ".case-caption--left",
                 soundSrc: FLUORESCENT,
+                result: "Case 1: fluorescence. The sample is susceptible.",
             }),
 
             // Mirror of the left tube
@@ -252,13 +268,14 @@ const chip_light_up_framed = chip_light_up.replace(
                 id: "liquid-right",
                 captionSelector: ".case-caption--right",
                 soundSrc: NOT_FLUORESCENT,
+                result: "Case 2: no fluorescence. The sample is resistant.",
             }),
         ];
 
         // The reset button only appears once both tubes have been clicked
         const resetButton = document.querySelector<HTMLButtonElement>(".reset-button");
         const tubes = [".tube-visual--green", ".tube-visual--pink"].map((selector) =>
-            document.querySelector<HTMLElement>(selector),
+            document.querySelector<HTMLButtonElement>(selector),
         );
         const clickedTubes = new Set<HTMLElement>();
         for (const tube of tubes) {
@@ -269,10 +286,16 @@ const chip_light_up_framed = chip_light_up.replace(
         }
 
         // Rewinding each timeline to 0 puts every tube, chip, liquid band and
-        // caption back where it started, ready to be clicked again
+        // caption back where it started, ready to be clicked again. Invalidated,
+        // so the next run measures where the tube pours afresh, in case the
+        // window was resized since.
         resetButton?.addEventListener("click", () => {
-            for (const timeline of caseTimelines) timeline.pause(0);
+            for (const timeline of caseTimelines) timeline.pause(0).invalidate();
             clickedTubes.clear();
+            const status = document.querySelector(".case-status");
+            if (status) status.textContent = "";
+            // The button hides itself, which would drop keyboard focus back to the top of the page
+            if (document.activeElement === resetButton) tubes[0]?.focus();
             resetButton.classList.remove("is-shown");
         });
 
@@ -394,10 +417,33 @@ const chip_light_up_framed = chip_light_up.replace(
         pointer-events: none;
     }
 
+    /* Paragraphs, styled as the headings beside them */
+    .case-row .case-caption,
+    .case-row .prompt-text {
+        color: #fff;
+        font-family: var(--font-geist);
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* As the h4 it was */
+    .case-row .prompt-text {
+        line-height: normal;
+    }
+
     .case-caption {
         line-height: 1.3;
         opacity: 0;
         text-align: center;
+    }
+
+    .visually-hidden {
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
     }
 
     .chip-visual :global(svg),

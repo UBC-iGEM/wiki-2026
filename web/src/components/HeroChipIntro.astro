@@ -66,13 +66,11 @@ const stats = [
         />
     </div>
     <div class="at connector-line" style={at(611.5, 277.5, 94)} set:html={connectorLineSvg} />
-    <div
-        class="at fast-text-final"
-        style={at(671.7, 253.2, 548)}
-        role="img"
-        aria-label="FAST: Fluorescent Antibiotic Susceptibility Testing"
-        set:html={fastTextFinalSvg}
-    />
+    <!-- The page's title: drawn by the SVG, read out from the hidden text -->
+    <h1 class="at fast-text-final" style={at(671.7, 253.2, 548)}>
+        <span class="visually-hidden">FAST: Fluorescent Antibiotic Susceptibility Testing</span>
+        <Fragment set:html={fastTextFinalSvg.replace("<svg", '<svg aria-hidden="true"')} />
+    </h1>
 
     <div class="at reveal home-intro" style={at(160, 1029, 960)}>
         <h2>When every second counts, guessing isn’t enough.</h2>
@@ -84,7 +82,8 @@ const stats = [
 
     <img
         class="at reveal home-art"
-        style={at(160, 1170, 460)} data-reveal-with="bacteria"
+        style={at(160, 1170, 460)}
+        data-reveal-with="bacteria"
         src={illustration("bacteria")}
         alt=""
         width="460"
@@ -124,7 +123,8 @@ const stats = [
     </h2>
     <img
         class="at reveal home-art"
-        style={at(228, 2462, 256)} data-reveal-with="test-tubes"
+        style={at(228, 2462, 256)}
+        data-reveal-with="test-tubes"
         src={illustration("test-tubes")}
         alt=""
         width="256"
@@ -146,7 +146,8 @@ const stats = [
     </p>
     <img
         class="at reveal home-art"
-        style={at(712, 3104, 378)} data-reveal-with="mutation"
+        style={at(712, 3104, 378)}
+        data-reveal-with="mutation"
         src={illustration("dna")}
         alt=""
         width="378"
@@ -155,7 +156,8 @@ const stats = [
     />
     <img
         class="at reveal home-art"
-        style={at(188, 3208, 552)} data-reveal-with="gene-transfer"
+        style={at(188, 3208, 552)}
+        data-reveal-with="gene-transfer"
         src={illustration("gene-transfer")}
         alt=""
         width="552"
@@ -229,7 +231,8 @@ const stats = [
 
     <img
         class="at reveal home-art pills"
-        style={below(198, 7364, 172)} data-reveal-with="quote"
+        style={below(198, 7364, 172)}
+        data-reveal-with="quote"
         src={illustration("pills-left")}
         alt=""
         width="172"
@@ -242,7 +245,8 @@ const stats = [
     </p>
     <img
         class="at reveal home-art pills"
-        style={below(904, 7356, 236)} data-reveal-with="quote"
+        style={below(904, 7356, 236)}
+        data-reveal-with="quote"
         src={illustration("pills-right")}
         alt=""
         width="236"
@@ -506,7 +510,11 @@ const stats = [
                 // Nothing fades in before the first scroll, so the page opens on the chip alone, however tall the
                 // window (and so however much of the page is already in view below it)
                 const waiting: Element[] = [];
-                window.addEventListener("scroll", () => reveal(waiting.splice(0)), { once: true, passive: true, signal });
+                window.addEventListener("scroll", () => reveal(waiting.splice(0)), {
+                    once: true,
+                    passive: true,
+                    signal,
+                });
 
                 ScrollTrigger.batch(".reveal", {
                     once: true,
@@ -778,6 +786,22 @@ const stats = [
     .fast-text-final {
         opacity: 0;
         z-index: 3;
+    }
+
+    /* Not the panel MainLayout gives other pages' h1 */
+    .chip-stage .fast-text-final {
+        background: none;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .visually-hidden {
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
     }
 
     /* Each dot is filled with its colour, which the script keeps to that of the line under it, and glows in it in

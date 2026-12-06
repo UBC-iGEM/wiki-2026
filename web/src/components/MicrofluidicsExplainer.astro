@@ -45,10 +45,10 @@ import HoverHint from "./HoverHint.astro";
 
         <div class="diagram-col diagram-col--right">
             <div class="chamber">
-                <div class="info-trigger info-trigger--left info-trigger--chamber-a" role="button" aria-pressed="false" tabindex="0">
+                <div class="info-trigger info-trigger--left info-trigger--chamber-a">
                     <div class="info-bubble-art" aria-hidden="true"></div>
                     <HoverHint class="chamber-hint" retireOnUse />
-                    <h3>Chamber A</h3>
+                    <h3><button class="chamber-toggle" type="button" aria-pressed="false">Chamber A</button></h3>
                     <p>
                         Where patient sample and antibiotic interacts, and antibiotic degradation occurs within 1-4
                         hours
@@ -60,10 +60,10 @@ import HoverHint from "./HoverHint.astro";
         <!-- After chamber A in the markup, so the stacked layout still reads chip, A, B -->
         <div class="diagram-col diagram-col--left">
             <div class="chamber">
-                <div class="info-trigger info-trigger--right info-trigger--chamber-b" role="button" aria-pressed="false" tabindex="0">
+                <div class="info-trigger info-trigger--right info-trigger--chamber-b">
                     <div class="info-bubble-art" aria-hidden="true"></div>
                     <HoverHint class="chamber-hint" retireOnUse />
-                    <h3>Chamber B</h3>
+                    <h3><button class="chamber-toggle" type="button" aria-pressed="false">Chamber B</button></h3>
                     <p>Biosensor <i>E. coli</i> interacts with intact/degraded antibiotic</p>
                 </div>
             </div>
@@ -81,14 +81,14 @@ import HoverHint from "./HoverHint.astro";
 
     onPage(() => {
         for (const trigger of document.querySelectorAll<HTMLElement>(".ast-diagram .info-trigger")) {
-            // Clicking (or Enter/Space) turns a chamber on until it's clicked again, so both can be on at once
-            const toggle = () =>
-                trigger.setAttribute("aria-pressed", String(trigger.getAttribute("aria-pressed") !== "true"));
-            trigger.addEventListener("click", toggle);
-            trigger.addEventListener("keydown", (event) => {
-                if (event.key !== "Enter" && event.key !== " ") return;
-                event.preventDefault();
-                toggle();
+            // Clicking anywhere on it turns a chamber on until it's clicked again, so both can be on at once. The
+            // button in its heading is what a keyboard or screen reader uses; its clicks bubble up to here too.
+            const button = trigger.querySelector<HTMLButtonElement>(".chamber-toggle");
+            if (!button) continue;
+            trigger.addEventListener("click", () => {
+                const on = !trigger.classList.contains("is-on");
+                trigger.classList.toggle("is-on", on);
+                button.setAttribute("aria-pressed", String(on));
             });
 
             // Hovering previews it, by mouse only: a touch's :hover would stick after the tap that turned it off
@@ -186,14 +186,25 @@ import HoverHint from "./HoverHint.astro";
 
     /* Toggle wrapping each label + its always-visible description; the
        bubble art behind them is decorative only and stays hidden until the
-       chamber is on - clicked on (aria-pressed), or hovered (is-hovered, set
+       chamber is on - clicked on (is-on), or hovered (is-hovered, set
        by the script for a mouse only). */
     .info-trigger {
         cursor: pointer;
         position: relative;
     }
 
-    .info-trigger:focus-visible {
+    /* Looks like the heading it sits in */
+    .chamber-toggle {
+        background: none;
+        border: none;
+        color: inherit;
+        cursor: inherit;
+        font: inherit;
+        padding: 0;
+        text-align: inherit;
+    }
+
+    .chamber-toggle:focus-visible {
         outline: 2px solid var(--color-cornflower);
         outline-offset: 2px;
     }
@@ -208,8 +219,8 @@ import HoverHint from "./HoverHint.astro";
         z-index: 1;
     }
 
-    .info-trigger:is(.is-hovered, [aria-pressed="true"]) h3,
-    .info-trigger:is(.is-hovered, [aria-pressed="true"]) p {
+    .info-trigger:is(.is-hovered, .is-on) h3,
+    .info-trigger:is(.is-hovered, .is-on) p {
         color: var(--color-ebony-clay);
     }
 
@@ -234,7 +245,7 @@ import HoverHint from "./HoverHint.astro";
         background: linear-gradient(135deg, #bbd1ff, #e650db);
     }
 
-    .info-trigger:is(.is-hovered, [aria-pressed="true"]) .info-bubble-art {
+    .info-trigger:is(.is-hovered, .is-on) .info-bubble-art {
         opacity: 1;
     }
 
@@ -285,16 +296,16 @@ import HoverHint from "./HoverHint.astro";
     }
 
     /* a or b for one chamber on, ab for both */
-    .diagram-body:has(.info-trigger--chamber-a:is(.is-hovered, [aria-pressed="true"])):not(
-            :has(.info-trigger--chamber-b:is(.is-hovered, [aria-pressed="true"]))
+    .diagram-body:has(.info-trigger--chamber-a:is(.is-hovered, .is-on)):not(
+            :has(.info-trigger--chamber-b:is(.is-hovered, .is-on))
         )
         .chip-highlight--a,
-    .diagram-body:has(.info-trigger--chamber-b:is(.is-hovered, [aria-pressed="true"])):not(
-            :has(.info-trigger--chamber-a:is(.is-hovered, [aria-pressed="true"]))
+    .diagram-body:has(.info-trigger--chamber-b:is(.is-hovered, .is-on)):not(
+            :has(.info-trigger--chamber-a:is(.is-hovered, .is-on))
         )
         .chip-highlight--b,
-    .diagram-body:has(.info-trigger--chamber-a:is(.is-hovered, [aria-pressed="true"])):has(
-            .info-trigger--chamber-b:is(.is-hovered, [aria-pressed="true"])
+    .diagram-body:has(.info-trigger--chamber-a:is(.is-hovered, .is-on)):has(
+            .info-trigger--chamber-b:is(.is-hovered, .is-on)
         )
         .chip-highlight--ab {
         opacity: 1;
