@@ -71,6 +71,11 @@ const stats = [
         <span class="visually-hidden">FAST: Fluorescent Antibiotic Susceptibility Testing</span>
         <Fragment set:html={fastTextFinalSvg.replace("<svg", '<svg aria-hidden="true"')} />
     </h1>
+    <p class="at awards-line" style={at(40, 735, 1200)}>
+        <a href={page("project/awards")}>
+            iGEM 2026 Grand Jamboree Best Diagnostics Project, Hardware Prize Nominee, and Gold Medal recipient.
+        </a>
+    </p>
 
     <div class="at reveal home-intro" style={at(160, 1029, 960)}>
         <h2>When every second counts, guessing isn’t enough.</h2>
@@ -401,7 +406,7 @@ const stats = [
             // of the first screen, rather than at the top over a gap: side by side, or the title under the chip in
             // the stacked layout. Never higher than the stylesheet's margin, which is what shorter windows keep.
             // Everything in the stage is hidden until the intro plays, so the move doesn't show.
-            const heroParts = [".chip-group", ".fast-text-final"].flatMap(
+            const heroParts = [".chip-group", ".fast-text-final", ".awards-line"].flatMap(
                 (selector) => document.querySelector<HTMLElement>(selector) ?? [],
             );
             const centreChip = (): void => {
@@ -476,7 +481,8 @@ const stats = [
                     { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6 },
                     "<",
                 )
-                .to(".motion-dot--a", { opacity: 1, duration: 0.6 }, "text-intro+=0.4");
+                .to(".motion-dot--a", { opacity: 1, duration: 0.6 }, "text-intro+=0.4")
+                .fromTo(".awards-line", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }, "text-intro+=0.5");
 
             // Someone scrolling straight away shouldn't wait on the intro to reveal what they've scrolled to,
             // so it plays out faster from the first scroll (or at once, if the page loads already scrolled)
@@ -786,6 +792,26 @@ const stats = [
     .fast-text-final {
         opacity: 0;
         z-index: 3;
+    }
+
+    /* The team's awards, under the chip and title: a link to the awards page, in gold */
+    .awards-line {
+        font-family: var(--font-geist);
+        font-size: clamp(1rem, 1.6vw, 1.3rem);
+        font-weight: 600;
+        line-height: 1.4;
+        opacity: 0;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .chip-stage .awards-line a {
+        color: #e8c15a;
+        text-decoration-color: color-mix(in srgb, #e8c15a 45%, transparent);
+    }
+
+    .chip-stage .awards-line a:hover {
+        text-decoration-color: #e8c15a;
     }
 
     /* Not the panel MainLayout gives other pages' h1 */

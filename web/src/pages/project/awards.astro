@@ -1,0 +1,41 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import AwardSection from "../../components/AwardSection.astro";
+---
+
+<MainLayout title="Awards">
+    <p class="awards-lede">UBC iGEM 2026 is beyond proud to have been awarded:</p>
+    <AwardSection />
+    <p class="awards-thanks">
+        We would not have been able to achieve this extraordinary result without the support of each of our devoted
+        sponsors, to whom we are incredibly grateful:
+    </p>
+</MainLayout>
+
+<style>
+    /* The thanks leads straight into the sponsors in the footer below: not held a screen's height down, as a
+       page's footer otherwise is */
+    :global(.page-layout:has(.awards-thanks)) {
+        min-height: 0;
+        padding-bottom: 1rem;
+    }
+
+    /* Centred about the showcase. (Over .page-content's paragraph margins.) */
+    :global(.page-content) .awards-lede,
+    :global(.page-content) .awards-thanks {
+        font-family: var(--font-geist);
+        margin-inline: auto;
+        max-width: 72rem;
+        text-align: center;
+    }
+
+    :global(.page-content) .awards-lede {
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        font-weight: 600;
+    }
+
+    :global(.page-content) .awards-thanks {
+        font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+        margin-bottom: 0;
+    }
+</style>
