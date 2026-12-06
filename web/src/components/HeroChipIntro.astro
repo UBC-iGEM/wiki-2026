@@ -84,14 +84,14 @@ const stats = [
 
     <img
         class="at reveal home-art"
-        style={at(160, 1170, 460)}
+        style={at(160, 1170, 460)} data-reveal-with="bacteria"
         src={illustration("bacteria")}
         alt=""
         width="460"
         height="340"
         loading="lazy"
     />
-    <div class="at reveal home-copy" style={at(716, 1208, 420)}>
+    <div class="at reveal home-copy" style={at(716, 1208, 420)} data-reveal-with="bacteria">
         <h3>The Rebel Bacteria</h3>
         <p>
             <strong>Antimicrobial resistance (AMR) is one of the fastest-growing threats to global health.</strong>
@@ -124,14 +124,14 @@ const stats = [
     </h2>
     <img
         class="at reveal home-art"
-        style={at(228, 2462, 256)}
+        style={at(228, 2462, 256)} data-reveal-with="test-tubes"
         src={illustration("test-tubes")}
         alt=""
         width="256"
         height="252"
         loading="lazy"
     />
-    <p class="at reveal home-copy home-copy--end" style={at(583, 2486, 540)}>
+    <p class="at reveal home-copy home-copy--end" style={at(583, 2486, 540)} data-reveal-with="test-tubes">
         It is measured by using <strong>antibiotic susceptibility testing (AST)</strong>. AST usually finds the lowest
         drug concentration that stops visible bacterial growth. The result places the bacteria into one of three
         categories: <strong>susceptible, intermediate, or resistant</strong>. This tells clinicians whether the drug is
@@ -141,12 +141,12 @@ const stats = [
     <h2 class="at reveal home-heading" style={at(183, 2970, 900)}>
         Susceptibility can change over time and antibiotic use favors bacteria that can survive it.
     </h2>
-    <p class="at reveal home-copy" style={at(166, 3096, 290)}>
+    <p class="at reveal home-copy" style={at(166, 3096, 290)} data-reveal-with="mutation">
         Bacteria can become resistant through genetic mutations
     </p>
     <img
         class="at reveal home-art"
-        style={at(712, 3104, 378)}
+        style={at(712, 3104, 378)} data-reveal-with="mutation"
         src={illustration("dna")}
         alt=""
         width="378"
@@ -155,14 +155,14 @@ const stats = [
     />
     <img
         class="at reveal home-art"
-        style={at(188, 3208, 552)}
+        style={at(188, 3208, 552)} data-reveal-with="gene-transfer"
         src={illustration("gene-transfer")}
         alt=""
         width="552"
         height="232"
         loading="lazy"
     />
-    <p class="at reveal home-copy home-copy--end" style={at(846, 3250, 265)}>
+    <p class="at reveal home-copy home-copy--end" style={at(846, 3250, 265)} data-reveal-with="gene-transfer">
         and they also can pick up resistance genes from other bacteria, often on small mobile pieces of DNA called <strong
             >plasmids</strong
         >.
@@ -229,20 +229,20 @@ const stats = [
 
     <img
         class="at reveal home-art pills"
-        style={below(198, 7364, 172)}
+        style={below(198, 7364, 172)} data-reveal-with="quote"
         src={illustration("pills-left")}
         alt=""
         width="172"
         height="172"
         loading="lazy"
     />
-    <p class="at reveal home-quote" style={below(378, 7380, 510)}>
+    <p class="at reveal home-quote" style={below(378, 7380, 510)} data-reveal-with="quote">
         FAST is our contribution toward smarter prescribing, stronger healthcare, and a future where effective
         antibiotics stay effective.
     </p>
     <img
         class="at reveal home-art pills"
-        style={below(904, 7356, 236)}
+        style={below(904, 7356, 236)} data-reveal-with="quote"
         src={illustration("pills-right")}
         alt=""
         width="236"
@@ -326,8 +326,8 @@ const stats = [
     const RETURN_TO_TOP_DURATION = 2.5;
     const easeInOutCubic = (t: number): number => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
-    // How far down the viewport the line's head is kept, as it draws itself in
-    const HEAD_AT = "60%";
+    // How far down the viewport the line's head is kept, as it draws itself in (a share of its height)
+    const HEAD_AT = 0.6;
 
     // A stretch of line mostly across rather than down still takes some scrolling to draw, as a share of its length
     const MIN_SCROLL_PER_LENGTH = 0.1;
@@ -393,6 +393,38 @@ const stats = [
             // Design units to pixels, at the stage's current size
             const unit = (): number => stage.offsetWidth / DESIGN_WIDTH;
 
+            // On a window taller than the chip and FAST title need, the stage moves down so they sit in the middle
+            // of the first screen, rather than at the top over a gap: side by side, or the title under the chip in
+            // the stacked layout. Never higher than the stylesheet's margin, which is what shorter windows keep.
+            // Everything in the stage is hidden until the intro plays, so the move doesn't show.
+            const heroParts = [".chip-group", ".fast-text-final"].flatMap(
+                (selector) => document.querySelector<HTMLElement>(selector) ?? [],
+            );
+            const centreChip = (): void => {
+                stage.style.removeProperty("margin-top");
+                if (heroParts.length === 0) return;
+                const margin = parseFloat(getComputedStyle(stage).marginTop);
+                const top = stage.getBoundingClientRect().top + window.scrollY - margin;
+                // Offsets within the stage (its offset parent in both layouts), which the intro's transforms don't move
+                const heroTop = Math.min(...heroParts.map((part) => part.offsetTop));
+                const heroBottom = Math.max(...heroParts.map((part) => part.offsetTop + part.offsetHeight));
+                const centred = window.innerHeight / 2 - top - (heroTop + heroBottom) / 2;
+                if (centred > margin) stage.style.marginTop = `${centred}px`;
+            };
+            centreChip();
+            // A phone's address bar showing or hiding resizes the window as it scrolls, which mustn't move the page:
+            // in the stacked layout, only a change of width (turning the phone) centres it again
+            let centredWidth = window.innerWidth;
+            window.addEventListener(
+                "resize",
+                () => {
+                    if (stackedQuery.matches && window.innerWidth === centredWidth) return;
+                    centredWidth = window.innerWidth;
+                    centreChip();
+                },
+                { signal },
+            );
+
             // The chip starts in the middle of the stage, and slides to its place in the design once shown
             const chipGroup = document.querySelector<HTMLElement>(".chip-group");
             const chipCentring = (): number =>
@@ -453,15 +485,33 @@ const stats = [
             if (reducedMotion) {
                 gsap.set(".reveal, .stat, .stat-caption", { opacity: 1 });
             } else {
+                const revealFrom = { opacity: 0, y: 24 };
+                const revealTo = { opacity: 1, y: 0, duration: 0.6 };
+                // An illustration and its text (sharing a data-reveal-with) fade in together, whichever is reached
+                // first: in the stacked layout one can be a whole screen below the other. Each fades in only once,
+                // so the later one doesn't fade in again when it's reached itself.
+                const revealed = new Set<Element>();
+                const reveal = (elements: Element[]): void => {
+                    const showing = elements.flatMap((element) => {
+                        const group = element.getAttribute("data-reveal-with");
+                        return group
+                            ? Array.from(stage.querySelectorAll(`.reveal[data-reveal-with="${group}"]`))
+                            : [element];
+                    });
+                    const fresh = [...new Set(showing)].filter((element) => !revealed.has(element));
+                    fresh.forEach((element) => revealed.add(element));
+                    if (fresh.length) gsap.fromTo(fresh, revealFrom, { ...revealTo, stagger: 0.12 });
+                };
+
+                // Nothing fades in before the first scroll, so the page opens on the chip alone, however tall the
+                // window (and so however much of the page is already in view below it)
+                const waiting: Element[] = [];
+                window.addEventListener("scroll", () => reveal(waiting.splice(0)), { once: true, passive: true, signal });
+
                 ScrollTrigger.batch(".reveal", {
                     once: true,
                     start: "top 85%",
-                    onEnter: (elements) =>
-                        gsap.fromTo(
-                            elements,
-                            { opacity: 0, y: 24 },
-                            { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 },
-                        ),
+                    onEnter: (elements) => (window.scrollY > 0 ? reveal(elements) : waiting.push(...elements)),
                 });
             }
 
@@ -630,13 +680,22 @@ const stats = [
             timeline.fromTo(junction, { opacity: 0 }, { opacity: 1, duration: 10, ease: "none" }, cursor - 10);
         }
 
+        // The scroll position at which the chain's start reaches HEAD_AT. On a window tall enough for it to be past
+        // there already with the page unscrolled, it waits for the first scroll instead of loading part drawn, and
+        // its head rides that much higher up the viewport
+        const stage = document.querySelector<HTMLElement>(".chip-stage")!;
+        const start = (): number =>
+            Math.max(
+                0,
+                stage.getBoundingClientRect().top + window.scrollY + origin * unit() - window.innerHeight * HEAD_AT,
+            );
+
         ScrollTrigger.create({
             animation: timeline,
-            end: () => `top+=${(origin + timeline.duration()) * unit()} ${HEAD_AT}`,
+            end: () => start() + timeline.duration() * unit(),
             invalidateOnRefresh: true,
             scrub: true,
-            start: () => `top+=${origin * unit()} ${HEAD_AT}`,
-            trigger: ".chip-stage",
+            start,
         });
     }
 </script>
@@ -1010,8 +1069,11 @@ const stats = [
             width: 100%;
         }
 
+        /* Relative, to hold its absolutely positioned chips - so its design offsets have to go, or they'd shift it */
         .chip-stage .chip-group {
+            left: auto;
             position: relative;
+            top: auto;
             width: min(70vw, 320px);
         }
 
