@@ -5,8 +5,8 @@ import { BASE_URL } from "../utils/base-url";
  * The team's awards, shown as a showcase: the prize won faces the reader in the middle, with the others turned in
  * towards it on either side, as if standing on a shelf.
  *
- * The prize is drawn as the iGEM app draws it: a heart on a dark disc, which a ring draws itself in to, before the
- * pulse runs across it, and which then keeps beating.
+ * The prize is drawn as the iGEM app draws it: a heart, which a ring draws itself in to, before the pulse runs across
+ * it, and goes on running across it. Pointed at, it grows a little and beats, its pulse starting over in step.
  */
 
 const icon = (file: string): string => `${BASE_URL}assets/awards/${file}`;
@@ -18,8 +18,7 @@ const awards = [
     {
         name: "Gold Medal",
         detail: "Recipient",
-        // Served from iGEM's static host
-        src: "https://static.igem.wiki/teams/6279/wiki/manual/goldmedal.avif",
+        src: icon("goldMedal.svg"),
         href: PROJECT,
         place: "left",
     },
@@ -63,11 +62,10 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
                                             <polyline class="heart-pulse" points={PULSE} pathLength="100" />
                                         </mask>
                                     </defs>
-                                    <circle class="disc" cx="100" cy="100" r="100" />
                                     {/* From the bottom left, round clockwise */}
                                     <circle class="disc-ring" cx="100" cy="100" r="58" pathLength="100" />
-                                    {/* 74% of the disc wide, centred, and a touch low: its lobes look heavier than its point */}
-                                    <g transform="translate(26 40) scale(0.8174)">
+                                    {/* The full width of the box, centred */}
+                                    <g transform="translate(0 12.4) scale(1.1045)">
                                         <g class="heart-pop">
                                             <g class="heart-beat">
                                                 <path class="heart" d={HEART_TOP} />
@@ -79,7 +77,6 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
                                     </g>
                                 </svg>
                             )}
-                            <div class="award-floor" aria-hidden="true" />
                         </div>
                         <div class="award-label">
                             <p class="award-detail">{detail}</p>
@@ -95,8 +92,9 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
 <script>
     import { onPage } from "../utils/page";
 
-    // The disc animates in once it's on screen. Until then it waits at its start (just the dark disc); without
-    // the script, or with reduced motion, it's simply shown finished.
+    // The heart animates in once it's on screen. Until then it waits at its start (nothing shown); without the
+    // script, or with reduced motion, it's simply shown finished.
+    // Pointed at, or focused, its pulse starts over from its first trace, in step with the beat that begins then.
     onPage(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const discs = document.querySelectorAll<SVGSVGElement>(".award-disc");
@@ -110,30 +108,55 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
             },
             { threshold: 0.35 },
         );
+        const restart = (disc: SVGSVGElement): void => {
+            if (!disc.classList.contains("is-playing")) return;
+            for (const animation of disc.getAnimations({ subtree: true })) {
+                if (!(animation instanceof CSSAnimation)) continue;
+                if (animation.animationName !== "heart-pulse") continue;
+                // Back to the start of the cycle, just past its delay (still running in, it's left be)
+                const delay = animation.effect?.getTiming().delay ?? 0;
+                if (Number(animation.currentTime ?? 0) > delay) animation.currentTime = delay;
+            }
+        };
+        const cleanups: (() => void)[] = [];
         for (const disc of discs) {
             disc.classList.add("is-waiting");
             observer.observe(disc);
+            const link = disc.closest("a");
+            if (!link) continue;
+            const onEnter = (): void => restart(disc);
+            const onFocus = (): void => {
+                if (link.matches(":focus-visible")) restart(disc);
+            };
+            link.addEventListener("pointerenter", onEnter);
+            link.addEventListener("focus", onFocus);
+            cleanups.push(() => {
+                link.removeEventListener("pointerenter", onEnter);
+                link.removeEventListener("focus", onFocus);
+            });
         }
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            for (const cleanup of cleanups) cleanup();
+        };
     });
 </script>
 
 <style>
     .award-showcase {
         /* The iGEM app's colours for the prize */
-        --disc: #000626;
         --coral: #f67b67;
-        margin: 8rem auto 7rem;
+        margin: 3.5rem auto 7rem;
         max-width: 72rem;
     }
 
-    /* One shared viewpoint, so the side pieces turn in towards the middle one. Two rows shared by all three
-       (subgrid): the pieces, centred on one line, and their labels under them. */
+    /* One shared viewpoint, so the side pieces turn in towards the middle one. Each award, piece and label
+       together, is centred on the shelf's height. */
     .award-shelf {
-        column-gap: clamp(0.5rem, 4vw, 3rem);
+        align-items: center;
+        column-gap: clamp(1.5rem, 7vw, 5.5rem);
         display: grid;
         grid-template-columns: 1fr 1.35fr 1fr;
-        grid-template-rows: auto auto;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -142,9 +165,8 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
 
     .award,
     .award .award-link {
-        display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
+        display: flex;
+        flex-direction: column;
         margin: 0;
         text-align: center;
     }
@@ -161,14 +183,12 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
     }
 
     .award-stage {
-        align-self: center;
         position: relative;
         width: 100%;
     }
 
     .award-label {
         align-items: center;
-        align-self: start;
         display: flex;
         flex-direction: column;
     }
@@ -177,9 +197,10 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         display: block;
         margin: 0 auto;
         position: relative;
-        transform-style: preserve-3d;
+        /* Grown from its foot, upwards, clear of the label below */
+        transform-origin: 50% 100%;
         transition: transform 0.35s ease;
-        width: 80%;
+        width: 70%;
     }
 
     .award-icon {
@@ -200,10 +221,15 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         transform: rotateY(-15deg) scale(1);
     }
 
+    /* Pointed at, the prize grows a little and beats (its pulse starting over with it: see the script) */
+    .award--centre .award-link:is(:hover, :focus-visible) .award-piece {
+        transform: scale(1.06);
+    }
+
     /* Pointed at, a side piece comes forward: larger, and turned to face the reader */
     .award:is(.award--left, .award--right) .award-link:is(:hover, :focus-visible) .award-piece {
         /* All in transform: the build's CSS minifier drops a separate scale set beside it */
-        transform: rotateY(0deg) scale(1.3);
+        transform: rotateY(0deg) scale(1.2);
     }
 
     .award:is(.award--left, .award--right) .award-link:is(:hover, :focus-visible) {
@@ -211,16 +237,9 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         z-index: 1;
     }
 
-    /* The flat badge's outer edge comes towards the reader, so its thickness shows there: stacked shadows of its
-       own shape */
+    /* Only nominated: in grey */
     .award--right .award-icon {
-        filter: drop-shadow(1px 0 0 #b88a2c) drop-shadow(1px 0 0 #a77b22) drop-shadow(1px 0 0 #96701f)
-            drop-shadow(1px 0 0 #85631b) drop-shadow(0.5rem 0.75rem 0.75rem rgb(0 0 0 / 0.45)) grayscale(1);
-    }
-
-    /* The coin is a render, already turned towards the middle, with a rim of its own */
-    .award--left .award-icon {
-        filter: drop-shadow(-0.5rem 0.75rem 0.75rem rgb(0 0 0 / 0.45));
+        filter: grayscale(1);
     }
 
     /* A soft diagonal highlight, masked to the piece's own shape */
@@ -235,24 +254,14 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         transition: background-position 1.2s ease;
     }
 
-    /* The coin is on another host, which doesn't allow its use as a mask: an oval its shape stands in */
-    .award--left .award-sheen {
-        mask: radial-gradient(closest-side, #000 97%, transparent);
-    }
-
     .award-link:is(:hover, :focus-visible) .award-sheen {
         background-position: 0 0;
     }
 
     /* The prize, head on */
     .award--centre .award-disc {
-        filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.5));
         overflow: visible;
-        width: 88%;
-    }
-
-    .disc {
-        fill: var(--disc);
+        width: 68%;
     }
 
     .disc-ring {
@@ -288,7 +297,7 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         transform-origin: center;
     }
 
-    /* Waiting to be scrolled to: the disc alone */
+    /* Waiting to be scrolled to: nothing yet */
     .is-waiting .heart-pop {
         scale: 0;
     }
@@ -306,13 +315,14 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         animation: heart-pop 0.45s 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    /* The pulse and the beat share one cycle, so the heart beats as the trace runs up its peaks */
+    /* The pulse keeps running across the heart. The beat shares its cycle, so the heart beats as the trace runs up
+       its peaks, but only while pointed at. */
     .is-playing .heart-pulse {
         animation: heart-pulse 3.2s 1.5s linear infinite backwards;
     }
 
-    .is-playing .heart-beat {
-        animation: heart-beat 3.2s 1.5s ease-in-out infinite;
+    .award-link:is(:hover, :focus-visible) .is-playing .heart-beat {
+        animation: heart-beat 3.2s ease-in-out infinite;
     }
 
     @keyframes disc-ring {
@@ -384,14 +394,6 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
         }
     }
 
-    /* Its shadow on the shelf */
-    .award-floor {
-        background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
-        height: 1.25rem;
-        margin: 0.75rem auto 0;
-        width: 70%;
-    }
-
     /* As the iGEM app labels its cards: a pill, then the award's name */
     .award .award-detail {
         background: #5b6178;
@@ -422,7 +424,7 @@ const PULSE = "4,97 35.8,96.9 49.6,55 67,117.5 84,71.5 93.8,97 113.8,97 130.7,41
     }
 
     .award--centre .award-name {
-        font-size: clamp(1.3rem, 3.8vw, 2.5rem);
+        font-size: clamp(1.3rem, 2.9vw, 1.875rem);
     }
 
     @media (prefers-reduced-motion: reduce) {

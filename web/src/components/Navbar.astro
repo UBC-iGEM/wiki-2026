@@ -6,9 +6,10 @@ import menuSvg from "../../public/assets/icons/menu.svg?raw";
 
 const content_map = ContentMap.fromJSON(config as JsonMap);
 
-// Pages built here rather than exported from Notion, listed at the bottom of a section's menu
-const STATIC_CHILDREN: Record<string, { label: string; href: string }[]> = {
-    Project: [{ label: "Awards", href: `${BASE_URL}project/awards` }],
+// Pages built here rather than exported from Notion: each put in its section's menu after the page named by
+// `after`, or at the top if that page isn't there
+const STATIC_CHILDREN: Record<string, { label: string; href: string; after: string }[]> = {
+    Project: [{ label: "Awards", href: `${BASE_URL}project/awards`, after: "Description" }],
 };
 
 const nav_items = content_map.aggregates.map((agg) => {
@@ -20,7 +21,10 @@ const nav_items = content_map.aggregates.map((agg) => {
             href: `${BASE_URL}${dest_path.toSlug()}`,
         };
     });
-    return { label, children: [...children, ...(STATIC_CHILDREN[label] ?? [])] };
+    for (const { after, ...child } of STATIC_CHILDREN[label] ?? []) {
+        children.splice(children.findIndex((c) => c.label === after) + 1, 0, child);
+    }
+    return { label, children };
 });
 
 const static_links = content_map.static_links;
