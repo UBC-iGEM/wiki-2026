@@ -72,8 +72,8 @@ const stats = [
         <Fragment set:html={fastTextFinalSvg.replace("<svg", '<svg aria-hidden="true"')} />
     </h1>
     <p class="at awards-line" style={at(40, 735, 1200)}>
-        <a href={page("project/awards")}>
-            iGEM 2026 Grand Jamboree Best Diagnostics Project, Hardware Prize Nominee, and Gold Medal recipient.
+        <a class="awards-pill" href={page("project/awards")}>
+            <span class="awards-pill-text">Awarded iGEM 2026 Best Diagnostics Project &amp; More</span>
         </a>
     </p>
 
@@ -794,24 +794,94 @@ const stats = [
         z-index: 3;
     }
 
-    /* The team's awards, under the chip and title: a link to the awards page, in gold */
+    /* The team's awards, under the chip and title: a pill linking to the awards page. Outlined in green at rest;
+       pointed at, it fills with glowing gold. */
     .awards-line {
-        font-family: var(--font-geist);
-        font-size: clamp(1rem, 1.6vw, 1.3rem);
-        font-weight: 600;
-        line-height: 1.4;
+        margin: 0;
         opacity: 0;
         text-align: center;
+    }
+
+    .chip-stage .awards-line .awards-pill {
+        border-radius: 999px;
+        display: inline-block;
+        font-family: var(--font-geist);
+        font-size: max(0.8rem, calc(var(--u) * 24));
+        font-weight: 700;
+        isolation: isolate;
+        letter-spacing: 0.01em;
+        line-height: 1.3;
+        padding: max(0.45rem, calc(var(--u) * 13)) max(1.1rem, calc(var(--u) * 42));
+        position: relative;
+        text-decoration: none;
+        text-transform: uppercase;
         text-wrap: balance;
+        transition: box-shadow 0.3s ease;
     }
 
-    .chip-stage .awards-line a {
-        color: #e8c15a;
-        text-decoration-color: color-mix(in srgb, #e8c15a 45%, transparent);
+    /* The rest outline and the gold fill, one over the other, so pointing at it can fade between them */
+    .awards-pill::before,
+    .awards-pill::after {
+        border: max(2px, calc(var(--u) * 4)) solid transparent;
+        border-radius: inherit;
+        content: "";
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+        transition: opacity 0.3s ease;
+        z-index: -1;
     }
 
-    .chip-stage .awards-line a:hover {
-        text-decoration-color: #e8c15a;
+    /* Just the outline: a green gradient, its middle cut away */
+    .awards-pill::before {
+        background: linear-gradient(#8bcc68, #a8e352) border-box;
+        mask:
+            linear-gradient(#000 0 0) padding-box exclude,
+            linear-gradient(#000 0 0) border-box;
+    }
+
+    /* Gold, under a diagonal sheen, in a pale yellow rim */
+    .awards-pill::after {
+        background:
+            linear-gradient(
+                    108deg,
+                    rgb(221 210 0 / 0) 15%,
+                    rgb(255 255 255 / 0.55) 25%,
+                    rgb(255 255 255 / 0.17) 30%,
+                    rgb(255 255 255 / 0.55) 34%,
+                    rgb(221 210 0 / 0) 59%,
+                    rgb(255 255 255 / 0.55) 72%,
+                    rgb(221 210 0 / 0) 91%
+                )
+                padding-box,
+            linear-gradient(#e2ce09, #e9c916 50%, #edc61d) padding-box,
+            linear-gradient(110deg, #fff94a, #ffe251) border-box;
+        opacity: 0;
+    }
+
+    .awards-pill-text {
+        background: linear-gradient(to top, #8dce66, #81c46f);
+        background-clip: text;
+        color: transparent;
+    }
+
+    .chip-stage .awards-line .awards-pill:is(:hover, :focus-visible) {
+        box-shadow:
+            0 0 max(8px, calc(var(--u) * 12)) rgb(255 230 0 / 0.75),
+            0 0 max(20px, calc(var(--u) * 32)) rgb(255 230 0 / 0.3);
+    }
+
+    .awards-pill:is(:hover, :focus-visible)::before {
+        opacity: 0;
+    }
+
+    .awards-pill:is(:hover, :focus-visible)::after {
+        opacity: 1;
+    }
+
+    .awards-pill:is(:hover, :focus-visible) .awards-pill-text {
+        background: none;
+        color: #1b1f41;
     }
 
     /* Not the panel MainLayout gives other pages' h1 */
