@@ -4,11 +4,10 @@ import AwardSection from "../../components/AwardSection.astro";
 ---
 
 <MainLayout title="Awards" sponsorGrid>
-    <p class="awards-lede">UBC iGEM 2026 is beyond proud to have been awarded:</p>
+    <p class="awards-thanks awards-thanks--lead">UBC iGEM 2026 is beyond proud to have been awarded</p>
     <AwardSection />
     <p class="awards-thanks">
-        We would not have been able to achieve this extraordinary result without the support of each of our devoted
-        sponsors, to whom we are incredibly grateful:
+        We would not have been able to achieve this extraordinary result without the support of each of our devoted sponsors, to whom we are incredibly grateful:
     </p>
 </MainLayout>
 
@@ -21,23 +20,20 @@ import AwardSection from "../../components/AwardSection.astro";
     }
 
     /* Centred about the showcase. (Over .page-content's paragraph margins.) */
-    :global(.page-content) .awards-lede,
     :global(.page-content) .awards-thanks {
         font-family: var(--font-geist);
         margin-inline: auto;
         max-width: 72rem;
-        text-align: center;
-    }
-
-    :global(.page-content) .awards-lede {
-        font-size: clamp(1.35rem, 3vw, 2rem);
         font-weight: 700;
-        margin-top: 5rem;
-    }
-
-    :global(.page-content) .awards-thanks {
-        font-family: var(--font-source-serif-4);
+        text-align: center;
         font-size: clamp(1.15rem, 2.4vw, 1.5rem);
         margin-bottom: 0;
+    }
+
+    /* The opening line, over the showcase, larger than the thanks below it */
+    :global(.page-content) .awards-thanks--lead {
+        font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+        line-height: 1.25;
+        text-wrap: balance;
     }
 </style>

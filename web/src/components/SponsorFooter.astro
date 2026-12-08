@@ -51,13 +51,13 @@ const sponsors: Sponsor[] = [
 ];
 ---
 
-<footer class:list={["sponsor-footer", { "sponsor-footer--grid": grid }]}>
+<footer class:list={["partner-footer", { "partner-footer--grid": grid }]}>
     {
         sponsors.length > 0 && grid && (
-            <ul class="sponsor-grid" aria-label="Sponsors">
+            <ul class="partner-grid" aria-label="Sponsors">
                 {sponsors.map((sponsor) => (
-                    <li class="sponsor-item">
-                        <a class="sponsor-link" href={sponsor.url} target="_blank" rel="noopener noreferrer">
+                    <li class="partner-item">
+                        <a class="partner-link" href={sponsor.url} target="_blank" rel="noopener noreferrer">
                             <img src={sponsor.logo_url} alt={sponsor.name} width="200" height="80" />
                         </a>
                     </li>
@@ -67,15 +67,15 @@ const sponsors: Sponsor[] = [
     }
     {
         sponsors.length > 0 && !grid && (
-            <div class="sponsor-viewport" aria-label="Sponsors" role="region">
-                <div class="sponsor-track">
+            <div class="partner-viewport" aria-label="Sponsors" role="region">
+                <div class="partner-track">
                     {[false, true].map((duplicate) => (
-                        <ul class="sponsor-group" aria-hidden={duplicate ? "true" : undefined}>
+                        <ul class="partner-group" aria-hidden={duplicate ? "true" : undefined}>
                             {sponsors.map((sponsor) => (
-                                <li class="sponsor-item">
+                                <li class="partner-item">
                                     {/* The copy is hidden from screen readers, so kept out of tabbing too */}
                                     <a
-                                        class="sponsor-link"
+                                        class="partner-link"
                                         href={sponsor.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
@@ -114,15 +114,15 @@ const sponsors: Sponsor[] = [
     import { onPage } from "../utils/page";
 
     onPage(() => {
-        document.querySelectorAll<HTMLElement>(".sponsor-footer").forEach((footer) => {
+        document.querySelectorAll<HTMLElement>(".partner-footer").forEach((footer) => {
             footer.dataset.ready = "true";
         });
     });
 </script>
 
 <style>
-    .sponsor-footer {
-        --sponsor-gap: 2rem;
+    .partner-footer {
+        --partner-gap: 2rem;
         background: var(--color-ebony-clay);
         color: var(--color-periwinkle);
         font-family: var(--font-geist), sans-serif;
@@ -149,36 +149,36 @@ const sponsors: Sponsor[] = [
         overflow-wrap: anywhere;
     }
 
-    .sponsor-viewport {
+    .partner-viewport {
         border-block: 1px solid var(--color-northern-lights);
         container-type: inline-size;
         padding-block: 1.5rem;
         overflow: hidden;
     }
 
-    .sponsor-track {
+    .partner-track {
         display: flex;
         width: max-content;
     }
 
-    .sponsor-group {
+    .partner-group {
         align-items: center;
         box-sizing: border-box;
         display: flex;
         flex-shrink: 0;
-        gap: var(--sponsor-gap);
+        gap: var(--partner-gap);
         justify-content: space-around;
         list-style: none;
         margin: 0;
         min-width: 100cqw;
-        padding: 0 var(--sponsor-gap) 0 0;
+        padding: 0 var(--partner-gap) 0 0;
     }
 
     /* Every logo at once, wrapping onto as many centred rows as they need */
-    .sponsor-grid {
+    .partner-grid {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--sponsor-gap);
+        gap: var(--partner-gap);
         justify-content: center;
         list-style: none;
         margin: 0 auto;
@@ -186,7 +186,7 @@ const sponsors: Sponsor[] = [
         padding: 1.5rem 1rem 3rem;
     }
 
-    .sponsor-item {
+    .partner-item {
         align-items: center;
         background: #f7f7f2;
         border-radius: 0.5rem;
@@ -199,7 +199,7 @@ const sponsors: Sponsor[] = [
     }
 
     /* The whole card is the link */
-    .sponsor-link {
+    .partner-link {
         align-items: center;
         border-radius: inherit;
         box-sizing: border-box;
@@ -210,7 +210,7 @@ const sponsors: Sponsor[] = [
         width: 100%;
     }
 
-    .sponsor-link:focus-visible {
+    .partner-link:focus-visible {
         outline: 2px solid var(--color-cornflower);
         outline-offset: 2px;
     }
@@ -223,45 +223,45 @@ const sponsors: Sponsor[] = [
         width: 100%;
     }
 
-    .sponsor-footer[data-ready] .sponsor-track {
-        animation: sponsor-scroll 25s linear infinite;
+    .partner-footer[data-ready] .partner-track {
+        animation: partner-scroll 25s linear infinite;
     }
 
     /* Held still under the pointer, or for keyboard focus - not any focus: a clicked link keeps it after opening
        its tab, which mustn't leave the track stopped */
-    .sponsor-viewport:hover .sponsor-track,
-    .sponsor-viewport:has(:focus-visible) .sponsor-track {
+    .partner-viewport:hover .partner-track,
+    .partner-viewport:has(:focus-visible) .partner-track {
         animation-play-state: paused;
     }
 
-    @keyframes sponsor-scroll {
+    @keyframes partner-scroll {
         to {
             transform: translateX(-50%);
         }
     }
 
     /* Without JS, keep every sponsor visible and avoid unpausable motion. */
-    .sponsor-footer:not([data-ready]) .sponsor-track {
+    .partner-footer:not([data-ready]) .partner-track {
         width: 100%;
     }
 
-    .sponsor-footer:not([data-ready]) .sponsor-group {
+    .partner-footer:not([data-ready]) .partner-group {
         flex-wrap: wrap;
         min-width: 0;
         padding-inline: 1rem;
         width: 100%;
     }
 
-    .sponsor-footer:not([data-ready]) .sponsor-group[aria-hidden="true"] {
+    .partner-footer:not([data-ready]) .partner-group[aria-hidden="true"] {
         display: none;
     }
 
     @media (max-width: 600px) {
-        .sponsor-footer {
-            --sponsor-gap: 1rem;
+        .partner-footer {
+            --partner-gap: 1rem;
         }
 
-        .sponsor-item {
+        .partner-item {
             flex-basis: 164px;
             height: 80px;
             width: 164px;
@@ -273,19 +273,19 @@ const sponsors: Sponsor[] = [
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .sponsor-footer[data-ready] .sponsor-track {
+        .partner-footer[data-ready] .partner-track {
             animation: none;
             width: 100%;
         }
 
-        .sponsor-group {
+        .partner-group {
             flex-wrap: wrap;
             min-width: 0;
             padding-inline: 1rem;
             width: 100%;
         }
 
-        .sponsor-group[aria-hidden="true"] {
+        .partner-group[aria-hidden="true"] {
             display: none;
         }
     }
